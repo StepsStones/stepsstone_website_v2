@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { cacheLife } from "next/cache";
 import { contactInfo } from "@/data/site-data";
 
 const COMPANY_LINKS = [
@@ -30,9 +29,7 @@ const SOCIAL_LINKS = [
 const phone = contactInfo.phones[0].number;
 const email = contactInfo.emails[0].email;
 
-export async function Footer() {
-  "use cache";
-  cacheLife("hours");
+export function Footer() {
 
   return (
     <footer className="w-full border-t border-black/10 bg-[#fbfaf7] text-[#1f201e]">

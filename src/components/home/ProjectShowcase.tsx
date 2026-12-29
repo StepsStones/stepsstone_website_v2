@@ -1,7 +1,6 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -90,32 +89,65 @@ export function ProjectShowcase() {
   const rail = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const [travel, setTravel] = useState(0);
-  const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end end"] });
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 26,
-    mass: 0.3,
-  });
-  const x = useTransform(smoothProgress, [0, 1], [0, -travel]);
+  const currentOffsetRef = useRef(0);
 
   useLayoutEffect(() => {
-    const media = matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
-    const measure = () => {
-      const viewport = rail.current!;
-      const gutter =
-        parseFloat(getComputedStyle(section.current!).getPropertyValue("--gutter")) || 40;
-      const canPin = media.matches && window.innerHeight >= 500;
-      const rawTravel = track.current!.scrollWidth - viewport.clientWidth;
-      setTravel(canPin && rawTravel > 0 ? Math.ceil(rawTravel + gutter) : 0);
+    const sectionEl = section.current;
+    const railEl = rail.current;
+    const trackEl = track.current;
+    if (!sectionEl || !railEl || !trackEl) return;
+
+    let maxTravel = 0;
+    let targetX = 0;
+    let currentX = 0;
+    let rafId = 0;
+
+    const getGutter = () => {
+      if (window.innerWidth < 640) return 0;
+      return parseFloat(getComputedStyle(sectionEl).getPropertyValue("--gutter")) || 40;
     };
+
+    const measure = () => {
+      const gutter = getGutter();
+      const rawTravel = trackEl.scrollWidth - railEl.clientWidth;
+      const nextTravel = rawTravel > 4 ? Math.ceil(rawTravel + gutter) : 0;
+      maxTravel = nextTravel;
+      setTravel(nextTravel);
+      updateTarget();
+    };
+
+    const updateTarget = () => {
+      if (maxTravel <= 0) {
+        targetX = 0;
+        return;
+      }
+      const rect = sectionEl.getBoundingClientRect();
+      const totalScroll = Math.max(1, sectionEl.offsetHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, -rect.top / totalScroll));
+      targetX = progress * maxTravel;
+    };
+
+    const render = () => {
+      currentX += (targetX - currentX) * 0.16;
+      if (Math.abs(targetX - currentX) < 0.25) currentX = targetX;
+      currentOffsetRef.current = currentX;
+      trackEl.style.transform =
+        maxTravel > 0 ? `translate3d(${(-currentX).toFixed(2)}px, 0, 0)` : "translate3d(0, 0, 0)";
+      rafId = requestAnimationFrame(render);
+    };
+
     const observer = new ResizeObserver(measure);
-    [rail.current!, track.current!, stage.current!].forEach(node => observer.observe(node));
+    observer.observe(railEl);
+    observer.observe(trackEl);
+    window.addEventListener("scroll", updateTarget, { passive: true });
+    window.addEventListener("resize", measure, { passive: true });
     measure();
-    media.addEventListener("change", measure);
-    window.addEventListener("resize", measure);
+    rafId = requestAnimationFrame(render);
+
     return () => {
+      cancelAnimationFrame(rafId);
       observer.disconnect();
-      media.removeEventListener("change", measure);
+      window.removeEventListener("scroll", updateTarget);
       window.removeEventListener("resize", measure);
     };
   }, []);
@@ -150,13 +182,13 @@ export function ProjectShowcase() {
           onKeyDown={event => {
             if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
             const items = Array.from(track.current!.children) as HTMLElement[];
-            const offset = travel ? -x.get() : rail.current!.scrollLeft;
+            const offset = travel ? currentOffsetRef.current : rail.current!.scrollLeft;
             const next = event.key === "Home" ? items[0] : event.key === "End" ? items.at(-1) :
               event.key === "ArrowRight" ? items.find(item => item.offsetLeft > offset + 2) :
               items.filter(item => item.offsetLeft < offset - 2).at(-1);
             if (next) { event.preventDefault(); reveal(next); }
           }}>
-          <motion.div ref={track} className="project-showcase-track" style={{ x: travel ? x : 0 }}>
+          <div ref={track} className="project-showcase-track">
             {cards.map(({ project, image, details, priceLine }) => {
               const url = `/project/${project.slug}`;
               const [name, qualifier] = project.name.replace(/^StepsStone\s+/i, "").split(/\s+[\u2013\u2014-]\s+/);
@@ -190,7 +222,7 @@ export function ProjectShowcase() {
                 <ArrowRight size={14} strokeWidth={1.5} />
               </span>
             </Link>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

@@ -394,11 +394,13 @@
     --gap-count: 0;
   }
   .project-showcase-stage {
-    padding: 84px var(--gutter) 32px;
+    padding: 68px var(--gutter) 16px;
   }
   .project-showcase-heading {
-    align-items: flex-end;
-    margin: 0 0 24px 0;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 10px;
+    margin: 0 0 14px 0;
   }
   .project-showcase-rail {
     scroll-snap-type: x mandatory;
@@ -411,32 +413,63 @@
     scroll-snap-stop: always;
   }
   .project-showcase-heading h2 {
-    font-size: 30px;
+    font-size: 20px;
+    line-height: 1.1;
+    white-space: nowrap;
   }
   .project-showcase-heading a {
-    font-size: 12px;
+    font-size: 10px;
+    letter-spacing: 0.9px;
+    gap: 4px;
+    white-space: nowrap;
   }
-  .project-showcase-title {
-    font-size: 26px;
+  .project-showcase-photo {
+    height: 185px;
+    aspect-ratio: auto;
   }
   .project-showcase-location {
-    font-size: 12px;
+    margin: 14px 0 6px;
+    font-size: 11px;
+    letter-spacing: 1.6px;
   }
-  .project-showcase-details,
+  .project-showcase-title {
+    font-size: 24px;
+    line-height: 1.15;
+  }
+  .project-showcase-details {
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
   .project-showcase-price {
-    font-size: 15px;
+    margin-top: 2px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .project-showcase-actions {
+    padding-top: 14px;
+    gap: 12px;
+  }
+  .project-showcase-explore,
+  .project-showcase-enquire {
+    font-size: 12px;
+    letter-spacing: 1.4px;
+  }
+  .project-showcase-enquire {
+    height: 46px;
+    min-height: 46px;
   }
   .project-showcase-last {
-    padding: 24px 24px 0;
+    padding: 20px 20px 0;
   }
   .project-showcase-last::before {
-    inset: 0 0 62px 0;
+    inset: 0 0 58px 0;
   }
   .project-showcase-last-cta {
-    width: calc(100% + 48px);
-    margin: 0 -24px;
-    height: 48px;
-    min-height: 48px;
+    width: calc(100% + 40px);
+    margin: 0 -20px;
+    height: 46px;
+    min-height: 46px;
     font-size: 12px;
     letter-spacing: 1.4px;
   }
