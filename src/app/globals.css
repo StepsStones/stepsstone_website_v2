@@ -35,6 +35,7 @@
     scroll-behavior: smooth;
     font-family: var(--type-body), Arial, sans-serif;
     font-synthesis-weight: none;
+    overflow-x: clip;
   }
 
   body {

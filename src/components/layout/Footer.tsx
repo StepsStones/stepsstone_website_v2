@@ -32,7 +32,7 @@ const email = contactInfo.emails[0].email;
 export function Footer() {
 
   return (
-    <footer className="w-full border-t border-black/10 bg-[#fbfaf7] text-[#1f201e]">
+    <footer className="w-full border-t border-black/10 bg-[#fbfaf7] text-[#1f201e] pb-16 lg:pb-0">
       <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
         <div className="grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.95fr_0.95fr_1fr] lg:gap-8 lg:py-16">
           {/* Brand Column */}

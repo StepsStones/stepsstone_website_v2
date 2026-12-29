@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { allProjects } from "@/data/site-data";
@@ -89,7 +89,10 @@ export function ProjectShowcase() {
   const rail = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const [travel, setTravel] = useState(0);
+  const [activeSlide, setActiveSlide] = useState(0);
   const currentOffsetRef = useRef(0);
+  const progressBarRef = useRef<HTMLSpanElement>(null);
+  const totalSlides = cards.length + 1;
 
   useLayoutEffect(() => {
     const sectionEl = section.current;
@@ -103,17 +106,38 @@ export function ProjectShowcase() {
     let rafId = 0;
 
     const getGutter = () => {
-      if (window.innerWidth < 640) return 0;
       return parseFloat(getComputedStyle(sectionEl).getPropertyValue("--gutter")) || 40;
     };
 
+    const isMobileViewport = () => window.innerWidth < 640;
+
     const measure = () => {
+      if (isMobileViewport()) {
+        // Default native horizontal swipe on mobile (no vertical scroll pinning)
+        maxTravel = 0;
+        targetX = 0;
+        currentX = 0;
+        trackEl.style.transform = "";
+        setTravel(0);
+        updateMobileProgress();
+        return;
+      }
       const gutter = getGutter();
       const rawTravel = trackEl.scrollWidth - railEl.clientWidth;
       const nextTravel = rawTravel > 4 ? Math.ceil(rawTravel + gutter) : 0;
       maxTravel = nextTravel;
       setTravel(nextTravel);
       updateTarget();
+    };
+
+    const updateMobileProgress = () => {
+      const maxScroll = Math.max(1, railEl.scrollWidth - railEl.clientWidth);
+      const pct = Math.min(1, Math.max(0, railEl.scrollLeft / maxScroll));
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${Math.max(1 / totalSlides, pct).toFixed(3)})`;
+      }
+      const idx = Math.round(pct * (totalSlides - 1));
+      setActiveSlide(prev => (prev === idx ? prev : Math.min(totalSlides - 1, Math.max(0, idx))));
     };
 
     const updateTarget = () => {
@@ -128,11 +152,21 @@ export function ProjectShowcase() {
     };
 
     const render = () => {
-      currentX += (targetX - currentX) * 0.16;
-      if (Math.abs(targetX - currentX) < 0.25) currentX = targetX;
-      currentOffsetRef.current = currentX;
-      trackEl.style.transform =
-        maxTravel > 0 ? `translate3d(${(-currentX).toFixed(2)}px, 0, 0)` : "translate3d(0, 0, 0)";
+      if (!isMobileViewport()) {
+        currentX += (targetX - currentX) * 0.16;
+        if (Math.abs(targetX - currentX) < 0.25) currentX = targetX;
+        currentOffsetRef.current = currentX;
+        trackEl.style.transform =
+          maxTravel > 0 ? `translate3d(${(-currentX).toFixed(2)}px, 0, 0)` : "translate3d(0, 0, 0)";
+        if (progressBarRef.current && maxTravel > 0) {
+          const pct = Math.min(1, Math.max(0, currentX / maxTravel));
+          progressBarRef.current.style.transform = `scaleX(${Math.max(1 / totalSlides, pct).toFixed(3)})`;
+        }
+        if (maxTravel > 0) {
+          const idx = Math.round((currentX / maxTravel) * (totalSlides - 1));
+          setActiveSlide(prev => (prev === idx ? prev : Math.min(totalSlides - 1, Math.max(0, idx))));
+        }
+      }
       rafId = requestAnimationFrame(render);
     };
 
@@ -140,6 +174,7 @@ export function ProjectShowcase() {
     observer.observe(railEl);
     observer.observe(trackEl);
     window.addEventListener("scroll", updateTarget, { passive: true });
+    railEl.addEventListener("scroll", updateMobileProgress, { passive: true });
     window.addEventListener("resize", measure, { passive: true });
     measure();
     rafId = requestAnimationFrame(render);
@@ -148,9 +183,10 @@ export function ProjectShowcase() {
       cancelAnimationFrame(rafId);
       observer.disconnect();
       window.removeEventListener("scroll", updateTarget);
+      railEl.removeEventListener("scroll", updateMobileProgress);
       window.removeEventListener("resize", measure);
     };
-  }, []);
+  }, [totalSlides]);
 
   function reveal(card: HTMLElement) {
     const viewport = rail.current!;
@@ -159,7 +195,7 @@ export function ProjectShowcase() {
       const top = section.current!.getBoundingClientRect().top + window.scrollY;
       window.scrollTo({ top: top + Math.min(travel, left), behavior: "instant" });
     } else {
-      viewport.scrollTo({ left, behavior: "instant" });
+      viewport.scrollTo({ left, behavior: "smooth" });
     }
   }
 
@@ -222,6 +258,40 @@ export function ProjectShowcase() {
                 <ArrowRight size={14} strokeWidth={1.5} />
               </span>
             </Link>
+          </div>
+        </div>
+        <div className="project-showcase-mobile-controls" aria-label="Project slide navigation">
+          <span className="project-showcase-counter">
+            {String(activeSlide + 1).padStart(2, "0")} / {String(totalSlides).padStart(2, "0")}
+          </span>
+          <div className="project-showcase-progress" aria-hidden="true">
+            <span ref={progressBarRef} />
+          </div>
+          <div className="project-showcase-arrows">
+            <button
+              type="button"
+              aria-label="Previous project"
+              disabled={activeSlide === 0}
+              onClick={() => {
+                const items = Array.from(track.current!.children) as HTMLElement[];
+                const target = items[Math.max(0, activeSlide - 1)];
+                if (target) reveal(target);
+              }}
+            >
+              <ArrowLeft size={15} strokeWidth={1.5} />
+            </button>
+            <button
+              type="button"
+              aria-label="Next project"
+              disabled={activeSlide >= totalSlides - 1}
+              onClick={() => {
+                const items = Array.from(track.current!.children) as HTMLElement[];
+                const target = items[Math.min(items.length - 1, activeSlide + 1)];
+                if (target) reveal(target);
+              }}
+            >
+              <ArrowRight size={15} strokeWidth={1.5} />
+            </button>
           </div>
         </div>
       </div>

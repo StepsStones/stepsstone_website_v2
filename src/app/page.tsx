@@ -15,7 +15,7 @@ export const metadata = {
 
 export default function HomePage() {
   return (
-    <main className="flex-1 w-full bg-black text-white">
+    <main className="flex-1 w-full bg-black text-white overflow-x-clip">
       {/* 1. Full-screen hero video and navigation header */}
       <Hero videoSrc="/hero-video.mp4" />
 

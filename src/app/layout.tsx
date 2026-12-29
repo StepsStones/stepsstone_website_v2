@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import { Marcellus, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
@@ -60,6 +61,7 @@ export default function RootLayout({
         <Header />
         <div className="flex-1 w-full flex flex-col">{children}</div>
         <Footer />
+        <MobileBottomNav />
         <CustomCursor />
       </body>
     </html>
