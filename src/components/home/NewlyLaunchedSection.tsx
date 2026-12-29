@@ -703,7 +703,7 @@ export const NewlyLaunchedSection: React.FC = () => {
   return (
     <section
       id="newly-launched"
-      className="relative w-full bg-[#EBEAE8] text-[#111112] pt-14 sm:pt-16 lg:pt-20 pb-12 sm:pb-14 lg:pb-16 border-t border-black/10 overflow-x-hidden scroll-mt-16"
+      className="relative w-full bg-[#fbfaf7] text-[#111112] pt-14 sm:pt-16 lg:pt-20 pb-12 sm:pb-14 lg:pb-16 border-t border-black/10 overflow-x-hidden scroll-mt-16"
     >
       <div className="max-w-[1472px] mx-auto px-5 sm:px-8 lg:px-14">
         {/* ========================================================= */}

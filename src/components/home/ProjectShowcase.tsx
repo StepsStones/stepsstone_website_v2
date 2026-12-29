@@ -76,7 +76,7 @@ const selection: ShowcaseMeta[] = [
     priceLine: "Delivered / 92 units",
   },
 ];
-const directory = "#property-directory";
+const directory = "/plots";
 const cards = selection.map(({ slug, image, details, priceLine }) => {
   const project = allProjects.find(item => item.slug === slug);
   if (!project) throw new Error(`Missing showcase project: ${slug}`);

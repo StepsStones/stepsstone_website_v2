@@ -33,7 +33,7 @@ export function MobileBottomNav() {
     },
     {
       label: "PROJECTS",
-      href: "/#property-directory",
+      href: "/plots",
       Icon: Building2,
       isActive:
         pathname.startsWith("/plots") ||

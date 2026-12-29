@@ -135,7 +135,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out",
           isScrolled
-            ? "bg-[#EBEAE8]/95 backdrop-blur-md shadow-[0_2px_12px_rgba(0,0,0,0.06)] py-2.5 sm:py-3 border-b border-black/10 text-[#1A1A1A]"
+            ? "bg-[#fbfaf7]/95 backdrop-blur-md shadow-[0_2px_12px_rgba(0,0,0,0.06)] py-2.5 sm:py-3 border-b border-black/10 text-[#1A1A1A]"
             : activeMegaCategory !== null
               ? "bg-[#191817]/97 border-b border-[#EDE1D1]/15 py-4 sm:py-5 md:py-6 text-white"
               : "bg-gradient-to-b from-black/50 via-black/20 to-transparent py-4 sm:py-5 md:py-6 text-white",

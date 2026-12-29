@@ -1,5 +1,5 @@
 .project-showcase-section {
-  background: #ebeae8;
+  background: #fbfaf7;
   color: #1a1a1a;
   --gutter: 80px;
   --gap: 28px;
@@ -181,13 +181,13 @@
   content: "";
   position: absolute;
   inset: 0 0 80px 0;
-  background: #e1dfdb;
+  background: #f1efe9;
   z-index: 0;
   transition: background-color 0.25s ease;
 }
 .project-showcase-last:hover::before,
 .project-showcase-last:focus-visible::before {
-  background: #d8d5d0;
+  background: #e7e4dc;
 }
 .project-showcase-last > * {
   position: relative;

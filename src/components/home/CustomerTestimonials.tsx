@@ -109,7 +109,7 @@ export default function CustomerTestimonials() {
     <section
       ref={sectionRef}
       id="testimonials"
-      className="relative w-full bg-[#EBEAE8] text-[#1A1A1A] py-10 sm:py-12 lg:py-14 overflow-x-hidden border-t border-black/10 scroll-mt-16"
+      className="relative w-full bg-[#fbfaf7] text-[#1A1A1A] py-10 sm:py-12 lg:py-14 overflow-x-hidden border-t border-black/10 scroll-mt-16"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* ========================================================= */}

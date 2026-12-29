@@ -5,7 +5,6 @@ import { NewlyLaunchedSection } from "@/components/home/NewlyLaunchedSection";
 import { LegacySection } from "@/components/home/LegacySection";
 import { CustomerTestimonials } from "@/components/home/CustomerTestimonials";
 import { JournalSection } from "@/components/home/JournalSection";
-import { PropertyDirectory } from "@/components/home/PropertyDirectory";
 
 export const metadata = {
   title: "StepsStone Promoters | Apartments and Plots in Chennai",
@@ -31,9 +30,6 @@ export default function HomePage() {
 
       {/* 5. The StepsStone Journal — Blog & Insights */}
       <JournalSection />
-
-      {/* 6. StepsStone Properties Mega-Menu Directory (Replaces Corporate Legacy) */}
-      <PropertyDirectory />
     </main>
   );
 }
