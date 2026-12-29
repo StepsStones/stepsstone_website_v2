@@ -3,36 +3,9 @@
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Tenor_Sans, Source_Sans_3, Urbanist } from "next/font/google";
 import { MapPin, X, ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import { ongoingProjects, Project } from "@/data/site-data";
 import { cn } from "@/lib/utils";
-
-const tenorSans = Tenor_Sans({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-tenor",
-  display: "swap",
-});
-
-const sourceSans = Source_Sans_3({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-source-sans",
-  display: "swap",
-});
-
-const urbanist = Urbanist({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-urbanist-intro",
-  display: "swap",
-});
-
-const DISPLAY_FONT_STYLE: React.CSSProperties = {
-  fontFamily:
-    'Optima, "Optima Nova", var(--font-tenor), Candara, "Trebuchet MS", sans-serif',
-};
 
 const LEAD_HOLD_MS = 2500;
 
@@ -424,10 +397,9 @@ const ProjectShowcaseBlock: React.FC<ProjectShowcaseBlockProps> = ({
         </div>
 
         <h3
-          style={DISPLAY_FONT_STYLE}
           className="text-[38px] sm:text-[46px] lg:text-[55px] font-normal tracking-[-0.01em] leading-[1.05] text-[#111112]"
         >
-          {project.name}
+          {project.name.replace(/^StepsStone\s+/i, "")}
         </h3>
 
         <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13.5px] text-[#111112]/70 font-normal">
@@ -534,7 +506,6 @@ const OngoingIntro: React.FC = () => {
           )}
         />
         <span
-          style={DISPLAY_FONT_STYLE}
           className={cn(
             "hidden md:block absolute right-0 top-1/2 -translate-y-1/2 text-[140px] lg:text-[210px] xl:text-[250px] font-normal uppercase tracking-[0.06em] leading-none text-[#111112]/[0.032] transition-all duration-[1600ms] delay-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
             inView ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"
@@ -555,7 +526,6 @@ const OngoingIntro: React.FC = () => {
             )}
           />
           <p
-            style={{ fontFamily: "var(--font-urbanist-intro), sans-serif" }}
             aria-label="ONGOING PROJECTS"
             className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.26em] text-[#8C6D32]"
           >
@@ -586,7 +556,6 @@ const OngoingIntro: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-end">
           <div className="lg:col-span-7">
             <h2
-              style={DISPLAY_FONT_STYLE}
               className="text-[40px] sm:text-[58px] lg:text-[72px] xl:text-[82px] font-normal tracking-[-0.02em] leading-[1.03] text-[#111112]"
             >
               <span
@@ -642,7 +611,6 @@ const OngoingIntro: React.FC = () => {
 
           <div className="lg:col-span-5 lg:pb-1 lg:pl-4">
             <p
-              style={{ fontFamily: "var(--font-urbanist-intro), sans-serif" }}
               className="text-[15.5px] sm:text-[16px] lg:text-[16.5px] text-[#111112]/75 font-normal leading-[1.82] max-w-[520px]"
             >
               {DESCRIPTION_LINES.map((line, idx) => (
@@ -735,13 +703,7 @@ export const NewlyLaunchedSection: React.FC = () => {
   return (
     <section
       id="newly-launched"
-      className={cn(
-        "relative w-full bg-[#EBEAE8] text-[#111112] pt-14 sm:pt-16 lg:pt-20 pb-12 sm:pb-14 lg:pb-16 border-t border-black/10 overflow-x-hidden scroll-mt-16",
-        tenorSans.variable,
-        sourceSans.variable,
-        urbanist.variable,
-        sourceSans.className
-      )}
+      className="relative w-full bg-[#EBEAE8] text-[#111112] pt-14 sm:pt-16 lg:pt-20 pb-12 sm:pb-14 lg:pb-16 border-t border-black/10 overflow-x-hidden scroll-mt-16"
     >
       <div className="max-w-[1472px] mx-auto px-5 sm:px-8 lg:px-14">
         {/* ========================================================= */}
@@ -769,8 +731,7 @@ export const NewlyLaunchedSection: React.FC = () => {
         {/* ========================================================= */}
         <div className="mt-14 sm:mt-16 lg:mt-20 text-center max-w-2xl mx-auto">
           <h3
-            style={DISPLAY_FONT_STYLE}
-            className="text-3xl sm:text-4xl lg:text-[44px] font-normal tracking-[-0.01em] leading-[1.12] text-[#111112]"
+            className="font-display text-3xl sm:text-4xl lg:text-[44px] font-normal tracking-[-0.01em] leading-[1.12] text-[#111112]"
           >
             Find the Right Space for Your Future
           </h3>
@@ -806,7 +767,6 @@ export const NewlyLaunchedSection: React.FC = () => {
                 0{lightbox.index + 1} / 0{lightbox.images.length}
               </span>
               <h4
-                style={DISPLAY_FONT_STYLE}
                 className="text-xl sm:text-2xl font-normal text-white"
               >
                 {lightbox.projectName}
@@ -914,7 +874,6 @@ export const NewlyLaunchedSection: React.FC = () => {
           >
             <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
               <span
-                style={DISPLAY_FONT_STYLE}
                 className="text-lg font-normal text-white truncate pr-4"
               >
                 {videoModal.title}

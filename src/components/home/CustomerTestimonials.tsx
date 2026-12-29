@@ -1,22 +1,8 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { Urbanist, Cormorant_Garamond } from "next/font/google";
 import { Play, X, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-const urbanist = Urbanist({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  display: "swap",
-});
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
 
 interface TestimonialItem {
   id: number;
@@ -123,10 +109,7 @@ export default function CustomerTestimonials() {
     <section
       ref={sectionRef}
       id="testimonials"
-      className={cn(
-        "relative w-full bg-[#EBEAE8] text-[#1A1A1A] py-10 sm:py-12 lg:py-14 overflow-x-hidden border-t border-black/10 scroll-mt-16",
-        urbanist.className
-      )}
+      className="relative w-full bg-[#EBEAE8] text-[#1A1A1A] py-10 sm:py-12 lg:py-14 overflow-x-hidden border-t border-black/10 scroll-mt-16"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* ========================================================= */}
@@ -144,7 +127,7 @@ export default function CustomerTestimonials() {
           <h2
             className={cn(
               "text-2xl sm:text-3xl lg:text-4xl font-light tracking-tight leading-[1.15] text-[#1A1A1A]",
-              cormorant.className
+              "font-display"
             )}
           >
             What Our Happy Customers Are Saying
@@ -205,7 +188,7 @@ export default function CustomerTestimonials() {
               <blockquote
                 className={cn(
                   "text-base sm:text-lg lg:text-[21px] font-light italic leading-[1.4] text-[#1A1A1A]/90 max-w-3xl",
-                  cormorant.className
+                  "font-display"
                 )}
               >
                 &ldquo;{activeTesti.quote}&rdquo;
@@ -270,7 +253,7 @@ export default function CustomerTestimonials() {
                     <h3
                       className={cn(
                         "text-base lg:text-lg font-normal text-[#1A1A1A] group-hover:text-[#8C6D32] transition-colors leading-snug truncate",
-                        cormorant.className
+                        "font-display"
                       )}
                     >
                       {item.name}

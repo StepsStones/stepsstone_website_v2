@@ -2,16 +2,9 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Urbanist } from "next/font/google";
 import { ChevronDown } from "lucide-react";
 import { DIRECTORY_TABS, DirectoryTabId } from "@/data/directory-data";
 import { cn } from "@/lib/utils";
-
-const urbanist = Urbanist({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
 
 export const PropertyDirectory: React.FC = () => {
   const [activeTabId, setActiveTabId] = useState<DirectoryTabId>("apartments");
@@ -45,10 +38,7 @@ export const PropertyDirectory: React.FC = () => {
     <section
       id="property-directory"
       aria-label="StepsStone Project Directory"
-      className={cn(
-        "relative w-full bg-[#2D2B2B] text-white py-12 sm:py-16 lg:py-20 overflow-x-hidden",
-        urbanist.className
-      )}
+      className="relative w-full bg-[#2D2B2B] text-white py-12 sm:py-16 lg:py-20 overflow-x-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         {/* ========================================================= */}

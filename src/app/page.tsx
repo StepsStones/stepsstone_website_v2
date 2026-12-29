@@ -1,3 +1,4 @@
+import { ProjectShowcase } from "@/components/home/ProjectShowcase";
 import React from "react";
 import { Hero } from "@/components/home/Hero";
 import { NewlyLaunchedSection } from "@/components/home/NewlyLaunchedSection";
@@ -23,6 +24,7 @@ export default function HomePage() {
 
       {/* 3. Newly Launched projects showcase */}
       <NewlyLaunchedSection />
+      <ProjectShowcase />
 
       {/* 4. Customer Video Testimonials Showcase */}
       <CustomerTestimonials />

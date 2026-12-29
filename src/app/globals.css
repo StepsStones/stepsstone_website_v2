@@ -1,5 +1,21 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Urbanist:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
 @import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--type-body), Arial, sans-serif;
+  --font-serif: var(--type-display), Georgia, serif;
+  --font-display: var(--type-display), Georgia, serif;
+  --font-serif-luxury: var(--type-display), Georgia, serif;
+  --font-mono: var(--type-body), Arial, sans-serif;
+}
+
+@theme {
+  --tracking-nav: 1.6px;
+  --font-weight-light: 400;
+  --font-weight-semibold: 500;
+  --font-weight-bold: 500;
+  --font-weight-extrabold: 500;
+  --font-weight-black: 500;
+}
 
 @layer base {
   :root {
@@ -17,13 +33,24 @@
 
   html {
     scroll-behavior: smooth;
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--type-body), Arial, sans-serif;
+    font-synthesis-weight: none;
   }
 
   body {
     background-color: #0c0a09;
     color: #f5f5f4;
-    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  h1, h2, footer h3 {
+    font-family: var(--type-display), Georgia, serif;
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  button, input, select, textarea {
+    font-family: var(--type-body), Arial, sans-serif;
   }
 
   /* Custom luxury scrollbar */
@@ -43,18 +70,6 @@
   ::-webkit-scrollbar-thumb:hover {
     background: #d97706;
   }
-}
-
-.font-urbanist {
-  font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-}
-
-.font-serif-luxury {
-  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
-}
-
-.font-display {
-  font-family: 'Playfair Display', Georgia, serif;
 }
 
 /* ==========================================================================
@@ -91,4 +106,41 @@
 .marquee-edge-fade {
   mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
   -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+/* ==========================================================================
+   Smooth Custom Green Triangle Cursor (Desktop Mouse/Trackpad)
+   ========================================================================== */
+.custom-green-cursor {
+  display: block;
+  position: fixed;
+  top: -3px;
+  left: -3px;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  z-index: 2147483647;
+  transform-origin: 3px 3px;
+  will-change: transform, opacity;
+  transition: opacity 0.18s ease;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.3));
+}
+
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+html.has-custom-cursor select,
+html.has-custom-cursor select option {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 28 28' fill='none'%3E%3Cpath d='M3.5 3.5L23.5 11.2L10.4 23.2L3.5 3.5Z' fill='%23789639' stroke='%231f201e' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M5.2 5.4L19.6 11L11.2 13.8L5.2 5.4Z' fill='rgba(255,255,255,0.2)'/%3E%3C/svg%3E") 3 3, auto !important;
+}
+
+html.has-custom-cursor input[type="text"],
+html.has-custom-cursor input[type="email"],
+html.has-custom-cursor input[type="tel"],
+html.has-custom-cursor input[type="search"],
+html.has-custom-cursor input[type="number"],
+html.has-custom-cursor textarea {
+  cursor: text !important;
 }

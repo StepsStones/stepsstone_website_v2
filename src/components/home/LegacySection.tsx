@@ -2,14 +2,6 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { Urbanist } from "next/font/google";
-import { cn } from "@/lib/utils";
-
-const urbanist = Urbanist({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
 
 interface StatItem {
   id: string;
@@ -150,10 +142,7 @@ export const LegacySection: React.FC = () => {
     <section
       ref={sectionRef}
       id="legacy-awards"
-      className={cn(
-        "relative w-full text-stone-900 overflow-hidden font-urbanist pt-10 sm:pt-14 pb-8 sm:pb-10 border-b border-stone-200/60 scroll-mt-20 bg-cover bg-bottom bg-no-repeat bg-[#FAF7F2]",
-        urbanist.className
-      )}
+      className="relative w-full text-stone-900 overflow-hidden pt-10 sm:pt-14 pb-8 sm:pb-10 border-b border-stone-200/60 scroll-mt-20 bg-cover bg-bottom bg-no-repeat bg-[#FAF7F2]"
       style={{
         backgroundImage: "url('/images/legacy-bg.jpg')",
       }}

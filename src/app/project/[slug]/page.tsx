@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -39,7 +40,23 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   };
 }
 
-export default async function ProjectDetailPage({ params }: ProjectPageProps) {
+function ProjectDetailFallback() {
+  return (
+    <div className="w-full min-h-screen bg-[#fbf9f5]">
+      <div className="pt-32 pb-16 bg-[#111312]" />
+    </div>
+  );
+}
+
+export default function ProjectDetailPage({ params }: ProjectPageProps) {
+  return (
+    <Suspense fallback={<ProjectDetailFallback />}>
+      <ProjectDetailContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ProjectDetailContent({ params }: ProjectPageProps) {
   const { slug } = await params;
   const project = allProjects.find((p) => p.slug === slug);
 
@@ -105,7 +122,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 )}
               </div>
 
-              <h1 className="font-serif-luxury text-4xl sm:text-5xl lg:text-6xl font-normal text-white tracking-tight mb-4">
+              <h1 className="font-sans text-4xl sm:text-5xl lg:text-6xl font-normal text-white tracking-tight mb-4">
                 {project.name}
               </h1>
 
@@ -156,7 +173,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               </div>
 
               <div className="relative z-10 text-center py-8">
-                <div className="font-serif-luxury text-4xl sm:text-5xl font-light text-white/90">
+                <div className="font-sans text-4xl sm:text-5xl font-light text-white/90">
                   {project.name}
                 </div>
                 <div className="text-xs uppercase tracking-[0.3em] text-emerald-300 font-mono mt-3">
@@ -303,7 +320,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 Receive instant floor plans, cost breakdown, and available unit numbers on WhatsApp/Email.
               </p>
 
-              <form className="space-y-4">
+              <form id="project-enquiry" className="space-y-4 scroll-mt-24">
                 <div>
                   <input
                     type="text"

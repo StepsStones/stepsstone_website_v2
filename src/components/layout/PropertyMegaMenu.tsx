@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Source_Sans_3 } from "next/font/google";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import {
   getMegaMenuData,
@@ -13,29 +12,44 @@ import {
 import { Project } from "@/data/site-data";
 import { cn } from "@/lib/utils";
 
-const sourceSans = Source_Sans_3({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  display: "swap",
-});
+const PROJECT_LIMIT = 5;
 
-interface StatusColumnProps {
+function ProjectLabel({ project, featured = false }: { project: Project; featured?: boolean }) {
+  const [base, ...qualifiers] = project.name.replace(/^StepsStone\s+/i, "").split(/\s+[–—-]\s+/);
+  const phasePattern = /\bphases?\s+(?:\d+|[IVX]+)(?:\s*&\s*(?:\d+|[IVX]+))?/i;
+  const phase = project.name.match(phasePattern)?.[0];
+  const title = base.replace(phasePattern, "").trim();
+  const location = project.location;
+  const qualifier = qualifiers.join(" – ").replace(phasePattern, "").replace(/[,\s]+$/, "");
+  const subtitle = [
+    title.toLowerCase() !== location.toLowerCase() && location,
+    qualifier && !location.toLowerCase().includes(qualifier.toLowerCase()) && qualifier,
+    phase && !phasePattern.test(location) && phase,
+  ].filter(Boolean).join(" · ");
+
+  return (
+    <>
+      <span title={title} className={cn(
+        "block truncate font-medium leading-[1.25] text-[#F5F2EC] group-hover:text-[#C9A96E] group-focus-visible:text-[#C9A96E] transition-colors duration-200",
+        featured ? "text-[15px] lg:text-[18px]" : "text-[15px] xl:text-base"
+      )}>
+        {title}
+      </span>
+      {subtitle && <span className="block text-[12px] leading-tight text-[#EDE1D1]/65">{subtitle}</span>}
+    </>
+  );
+}
+
+interface MegaMenuColumnProps {
   heading: string;
   projects: Project[];
+  viewAllHref: string;
   onSelect: () => void;
-  colDelayMs: number;
+  colDelayMs?: number;
   isOpen: boolean;
 }
 
-const MegaMenuColumn: React.FC<StatusColumnProps> = ({
-  heading,
-  projects,
-  onSelect,
-  colDelayMs,
-  isOpen,
-}) => {
-  const compactList = projects.length > 7;
-
+function MegaMenuColumn({ heading, projects, viewAllHref, onSelect, colDelayMs = 0, isOpen }: MegaMenuColumnProps) {
   return (
     <div
       style={{ transitionDelay: isOpen ? `${colDelayMs}ms` : "0ms" }}
@@ -44,54 +58,39 @@ const MegaMenuColumn: React.FC<StatusColumnProps> = ({
         isOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
       )}
     >
-      <p className="text-[9.5px] font-semibold uppercase tracking-[0.26em] text-[#EDE1D1]/55 mb-4 lg:mb-5">
+      <p className="mb-1 lg:mb-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C9A96E] lg:text-[#EDE1D1]/65">
         {heading}
       </p>
-
-      {projects.length === 0 ? (
-        <p className="text-[12.5px] text-[#EDE1D1]/40">New releases coming soon</p>
-      ) : (
-        <div
+      {projects.length === 0 && (
+        <p className="text-[12.5px] text-[#EDE1D1]/55">New releases coming soon</p>
+      )}
+      {projects.slice(0, PROJECT_LIMIT).map((project, index) => (
+        <Link
+          key={project.id}
+          href={`/project/${project.slug}`}
+          onClick={onSelect}
+          style={{ transitionDelay: isOpen ? `${colDelayMs + index * 18}ms` : "0ms" }}
           className={cn(
-            "flex flex-col items-start max-h-[375px] overflow-y-auto pr-2 [scrollbar-width:thin] [scrollbar-color:rgba(237,225,209,0.22)_transparent]",
-            compactList ? "gap-2" : "gap-3.5"
+            "group block py-1.5 lg:py-1 text-left transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none",
+            isOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-1.5"
           )}
         >
-          {projects.map((project, idx) => (
-            <Link
-              key={project.id}
-              href={`/project/${project.slug}`}
-              onClick={onSelect}
-              style={{
-                transitionDelay: isOpen
-                  ? `${colDelayMs + Math.min(idx, 10) * 18}ms`
-                  : "0ms",
-              }}
-              className={cn(
-                "group flex flex-col items-start text-left max-w-full transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none",
-                isOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-1.5"
-              )}
-            >
-              <span
-                className={cn(
-                  "font-normal leading-tight text-[#F5F2EC] group-hover:text-[#C9A96E] transition-colors duration-200",
-                  compactList
-                    ? "text-[13.5px] xl:text-[14px]"
-                    : "text-[14.5px] xl:text-[15.5px]"
-                )}
-              >
-                {project.name}
-              </span>
-              <span className="text-[11px] font-normal leading-tight text-[#EDE1D1]/50 mt-0.5">
-                {project.location}
-              </span>
-            </Link>
-          ))}
-        </div>
+          <ProjectLabel project={project} />
+        </Link>
+      ))}
+      {projects.length > PROJECT_LIMIT && (
+        <Link
+          href={viewAllHref}
+          onClick={onSelect}
+          aria-label={`View all projects in ${heading}`}
+          className="mt-1 flex items-center gap-2 border-t border-white/10 pt-2 pb-1 text-[13px] font-medium text-[#C9A96E] hover:underline"
+        >
+          View all projects <ArrowRight aria-hidden="true" size={13} />
+        </Link>
       )}
     </div>
   );
-};
+}
 
 interface DesktopPropertyMegaMenuProps {
   activeCategory: MegaMenuCategory | null;
@@ -128,7 +127,6 @@ export const DesktopPropertyMegaMenu: React.FC<DesktopPropertyMegaMenuProps> = (
         onMouseLeave={onMouseLeavePanel}
         className={cn(
           "hidden lg:block absolute left-0 right-0 top-full z-50 bg-[#191817] border-b border-[#EDE1D1]/[0.18] shadow-[0_24px_60px_rgba(0,0,0,0.68)] transition-[opacity,transform,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
-          sourceSans.className,
           isOpen
             ? "opacity-100 translate-y-0 visible pointer-events-auto"
             : "opacity-0 -translate-y-1.5 invisible pointer-events-none"
@@ -136,10 +134,10 @@ export const DesktopPropertyMegaMenu: React.FC<DesktopPropertyMegaMenuProps> = (
       >
         <div
           key={data.category.id}
-          className="max-w-[1440px] mx-auto px-8 xl:px-14 pt-7 lg:pt-8 pb-9 lg:pb-11"
+          className="max-w-[1440px] mx-auto px-8 xl:px-14 py-4 xl:py-5"
         >
           {/* Top Header Line with Category Label, Thin Divider & Status Summary */}
-          <div className="mb-6 lg:mb-7 flex items-center gap-5">
+          <div className="mb-4 flex items-center gap-5">
             <Link
               href={data.category.href}
               onClick={onClose}
@@ -149,34 +147,23 @@ export const DesktopPropertyMegaMenu: React.FC<DesktopPropertyMegaMenuProps> = (
             </Link>
             <span aria-hidden="true" className="h-px flex-1 bg-white/[0.16]" />
             <p className="whitespace-nowrap text-[12px] font-normal text-[#F5F2EC]/55">
-              {data.ongoing.length} ongoing &middot; {data.completed.length} completed &middot;{" "}
-              {data.upcoming.length} upcoming
+              {data.summaryText}
             </p>
           </div>
 
-          {/* Four-Column Layout: ONGOING | COMPLETED | UPCOMING | RECENT PROJECT */}
-          <div className="grid lg:grid-cols-[minmax(0,1.18fr)_minmax(0,1.18fr)_minmax(0,0.8fr)_300px] xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1.2fr)_minmax(0,0.8fr)_380px] gap-6 lg:gap-8 xl:gap-12 items-start">
-            <MegaMenuColumn
-              heading="ONGOING"
-              projects={data.ongoing}
-              onSelect={onClose}
-              colDelayMs={40}
-              isOpen={isOpen}
-            />
-            <MegaMenuColumn
-              heading="COMPLETED"
-              projects={data.completed}
-              onSelect={onClose}
-              colDelayMs={90}
-              isOpen={isOpen}
-            />
-            <MegaMenuColumn
-              heading="UPCOMING"
-              projects={data.upcoming}
-              onSelect={onClose}
-              colDelayMs={140}
-              isOpen={isOpen}
-            />
+          {/* Four-Column Layout: 3 List Columns | RECENT PROJECT */}
+          <div className="grid lg:grid-cols-[minmax(0,1.18fr)_minmax(0,1.18fr)_minmax(0,0.9fr)_26%] xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1.2fr)_minmax(0,0.9fr)_28%] gap-4 xl:gap-6 items-start">
+            {data.columns.map((col, index) => (
+              <MegaMenuColumn
+                key={col.key}
+                heading={col.heading}
+                projects={col.projects}
+                viewAllHref={col.viewAllHref}
+                onSelect={onClose}
+                colDelayMs={40 + index * 50}
+                isOpen={isOpen}
+              />
+            ))}
 
             {/* Column 4: RECENT PROJECT Featured Showcase */}
             {data.recentProject && (
@@ -190,13 +177,13 @@ export const DesktopPropertyMegaMenu: React.FC<DesktopPropertyMegaMenuProps> = (
                 <Link
                   href={`/project/${data.recentProject.slug}`}
                   onClick={onClose}
-                  className="group block focus:outline-none"
+                  className="group block"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-black/50 mb-4">
+                  <div className="relative aspect-video w-full overflow-hidden bg-black/50 mb-2">
                     <Image
                       key={data.recentImage}
                       src={data.recentImage}
-                      alt={`${data.recentProject.name} — ${data.recentProject.location}`}
+                      alt=""
                       fill
                       sizes="(max-width: 1280px) 310px, 390px"
                       priority
@@ -214,12 +201,7 @@ export const DesktopPropertyMegaMenu: React.FC<DesktopPropertyMegaMenuProps> = (
                     </span>
                   </div>
 
-                  <h3 className="text-[18px] xl:text-[20px] font-normal leading-snug text-[#F5F2EC] group-hover:text-[#C9A96E] transition-colors">
-                    {data.recentProject.name}
-                  </h3>
-                  <p className="text-[11.5px] font-normal text-[#EDE1D1]/55 mt-0.5">
-                    {data.recentProject.location}
-                  </p>
+                  <ProjectLabel project={data.recentProject} featured />
                 </Link>
               </div>
             )}
@@ -243,7 +225,7 @@ export const MobilePropertyMenuAccordions: React.FC<
     useState<MegaMenuCategory | null>(null);
 
   return (
-    <div className={cn("space-y-1", sourceSans.className)}>
+    <div className="space-y-1">
       {MEGA_MENU_CATEGORIES.map((cat) => {
         const isExpanded = expandedCategory === cat.id;
         const data = isExpanded ? getMegaMenuData(cat.id) : null;
@@ -257,7 +239,7 @@ export const MobilePropertyMenuAccordions: React.FC<
                 setExpandedCategory((prev) => (prev === cat.id ? null : cat.id))
               }
               aria-expanded={isExpanded}
-              className="w-full flex items-center justify-between py-2.5 px-2 text-left text-xs font-medium uppercase tracking-[0.18em] text-[#F5F2EC] hover:text-[#C9A96E] transition-colors cursor-pointer"
+              className="w-full flex items-center justify-between py-2.5 px-2 text-left text-xs font-medium uppercase tracking-nav text-[#F5F2EC] hover:text-[#C9A96E] transition-colors cursor-pointer"
             >
               <span>{cat.label}</span>
               <ChevronDown
@@ -270,48 +252,29 @@ export const MobilePropertyMenuAccordions: React.FC<
 
             {isExpanded && data && (
               <div className="pb-3 pt-1 px-2 space-y-3 bg-[#191817]">
-                {[
-                  { label: "ONGOING", list: data.ongoing },
-                  { label: "COMPLETED", list: data.completed },
-                  { label: "UPCOMING", list: data.upcoming },
-                ].map(
-                  (group) =>
-                    group.list.length > 0 && (
-                      <div key={group.label}>
-                        <p className="text-[9px] font-semibold uppercase tracking-[0.24em] text-[#C9A96E] mb-1.5">
-                          {group.label}
-                        </p>
-                        <div className="space-y-1.5 max-h-44 overflow-y-auto pr-1">
-                          {group.list.map((p) => (
-                            <Link
-                              key={p.id}
-                              href={`/project/${p.slug}`}
-                              onClick={onNavigate}
-                              className="block py-1 text-left"
-                            >
-                              <span className="block text-[13px] text-[#F5F2EC] hover:text-[#C9A96E] leading-tight">
-                                {p.name}
-                              </span>
-                              <span className="block text-[10.5px] text-[#EDE1D1]/50 leading-tight mt-0.5">
-                                {p.location}
-                              </span>
-                            </Link>
-                          ))}
-                        </div>
-                      </div>
-                    )
-                )}
+                {data.columns
+                  .filter((col) => col.projects.length > 0)
+                  .map((col) => (
+                    <MegaMenuColumn
+                      key={col.key}
+                      heading={col.heading}
+                      projects={col.projects}
+                      viewAllHref={col.viewAllHref}
+                      onSelect={onNavigate}
+                      isOpen
+                    />
+                  ))}
 
                 {data.recentProject && (
                   <Link
                     href={`/project/${data.recentProject.slug}`}
                     onClick={onNavigate}
-                    className="block pt-2 border-t border-white/10"
+                    className="group block pt-2 border-t border-white/10"
                   >
                     <div className="relative aspect-[16/10] w-full overflow-hidden bg-black mb-2">
                       <Image
                         src={data.recentImage}
-                        alt={data.recentProject.name}
+                        alt=""
                         fill
                         sizes="280px"
                         className="object-cover"
@@ -321,12 +284,7 @@ export const MobilePropertyMenuAccordions: React.FC<
                       <span>RECENT PROJECT</span>
                       <span className="text-[#C9A96E]">EXPLORE &rarr;</span>
                     </div>
-                    <p className="text-[13.5px] text-[#F5F2EC] mt-0.5">
-                      {data.recentProject.name}
-                    </p>
-                    <p className="text-[10.5px] text-[#EDE1D1]/50">
-                      {data.recentProject.location}
-                    </p>
+                    <ProjectLabel project={data.recentProject} featured />
                   </Link>
                 )}
               </div>

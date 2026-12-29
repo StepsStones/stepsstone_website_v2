@@ -1,6 +1,6 @@
 import { allProjects, Project, ProjectCategory } from "./site-data";
 
-export type MegaMenuCategory = ProjectCategory;
+export type MegaMenuCategory = ProjectCategory | "new-launches";
 
 export interface CategoryMeta {
   id: MegaMenuCategory;
@@ -9,6 +9,7 @@ export interface CategoryMeta {
 }
 
 export const MEGA_MENU_CATEGORIES: CategoryMeta[] = [
+  { id: "new-launches", label: "New Launches", href: "/#newly-launched" },
   { id: "plots", label: "Plots", href: "/plots" },
   { id: "apartments", label: "Apartments", href: "/apartments" },
   { id: "senior-living", label: "Senior Living", href: "/senior-living" },
@@ -32,17 +33,26 @@ const VERIFIED_PROJECT_IMAGES: Record<string, string> = {
   "aalam-coimbatore": "/images/projects/aalam-pollachi.webp",
 };
 
-const CATEGORY_FALLBACK_IMAGES: Record<MegaMenuCategory, string> = {
+const CATEGORY_FALLBACK_IMAGES: Record<ProjectCategory, string> = {
   plots: "/images/projects/one-aero.webp",
   apartments: "/images/projects/viraam-2.webp",
   "senior-living": "/images/projects/aalam-pollachi.webp",
 };
+
+export interface MegaMenuColumnGroup {
+  key: string;
+  heading: string;
+  projects: Project[];
+  viewAllHref: string;
+}
 
 export interface CategoryMegaMenuData {
   category: CategoryMeta;
   ongoing: Project[];
   completed: Project[];
   upcoming: Project[];
+  columns: MegaMenuColumnGroup[];
+  summaryText: string;
   recentProject: Project | null;
   recentImage: string;
 }
@@ -60,19 +70,54 @@ function resolveRecentProject(
   const pool = [...[...ongoing].reverse(), ...[...upcoming].reverse(), ...completed];
   const withVerifiedImage = pool.find((p) => VERIFIED_PROJECT_IMAGES[p.slug]);
   const project = withVerifiedImage ?? pool[0] ?? null;
+  const fallbackKey: ProjectCategory =
+    category === "new-launches" ? "apartments" : category;
   const image =
     (project && VERIFIED_PROJECT_IMAGES[project.slug]) ||
-    CATEGORY_FALLBACK_IMAGES[category];
+    CATEGORY_FALLBACK_IMAGES[fallbackKey];
   return { project, image };
 }
 
 /**
- * Derives structured ONGOING | COMPLETED | UPCOMING | RECENT PROJECT data
- * directly from the centralized `allProjects` dataset.
+ * Derives structured 3-column + RECENT PROJECT data directly from `allProjects`.
+ * - For `new-launches`: PLOTS | APARTMENTS | SENIOR LIVING (ongoing + upcoming)
+ * - For a category: ONGOING | COMPLETED | UPCOMING
  */
 export function getMegaMenuData(categoryId: MegaMenuCategory): CategoryMegaMenuData {
   const category =
     MEGA_MENU_CATEGORIES.find((c) => c.id === categoryId) ?? MEGA_MENU_CATEGORIES[0];
+
+  if (category.id === "new-launches") {
+    const active = allProjects.filter(
+      (p) => p.status === "ongoing" || p.status === "upcoming"
+    );
+    const plots = active.filter((p) => p.category === "plots");
+    const apartments = active.filter((p) => p.category === "apartments");
+    const seniorLiving = active.filter((p) => p.category === "senior-living");
+
+    const { project: recentProject, image: recentImage } = resolveRecentProject(
+      allProjects.filter((p) => p.slug === "viraam-2"),
+      active,
+      [],
+      "new-launches"
+    );
+
+    return {
+      category,
+      ongoing: active.filter((p) => p.status === "ongoing"),
+      completed: [],
+      upcoming: active.filter((p) => p.status === "upcoming"),
+      columns: [
+        { key: "plots", heading: "Plots", projects: plots, viewAllHref: "/plots/ongoing" },
+        { key: "apartments", heading: "Apartments", projects: apartments, viewAllHref: "/apartments/ongoing" },
+        { key: "senior-living", heading: "Senior Living", projects: seniorLiving, viewAllHref: "/senior-living/ongoing" },
+      ],
+      summaryText: `${plots.length} plots · ${apartments.length} apartments · ${seniorLiving.length} senior living`,
+      recentProject,
+      recentImage,
+    };
+  }
+
   const categoryProjects = allProjects.filter((p) => p.category === category.id);
 
   const ongoing = categoryProjects.filter((p) => p.status === "ongoing");
@@ -91,6 +136,12 @@ export function getMegaMenuData(categoryId: MegaMenuCategory): CategoryMegaMenuD
     ongoing,
     completed,
     upcoming,
+    columns: [
+      { key: "ongoing", heading: "ongoing", projects: ongoing, viewAllHref: `/${category.id}/ongoing` },
+      { key: "completed", heading: "completed", projects: completed, viewAllHref: `/${category.id}/completed` },
+      { key: "upcoming", heading: "upcoming", projects: upcoming, viewAllHref: `/${category.id}/upcoming` },
+    ],
+    summaryText: `${ongoing.length} ongoing · ${completed.length} completed · ${upcoming.length} upcoming`,
     recentProject,
     recentImage,
   };

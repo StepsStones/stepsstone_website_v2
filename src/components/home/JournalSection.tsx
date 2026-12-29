@@ -3,22 +3,9 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Urbanist, Cormorant_Garamond } from "next/font/google";
 import { ArrowUpRight } from "lucide-react";
 import { JOURNAL_CATEGORIES, JournalCategoryId } from "@/data/journal-data";
 import { cn } from "@/lib/utils";
-
-const urbanist = Urbanist({
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  display: "swap",
-});
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "400"],
-  display: "swap",
-});
 
 export const JournalSection: React.FC = () => {
   const [activeCategoryId, setActiveCategoryId] =
@@ -33,10 +20,7 @@ export const JournalSection: React.FC = () => {
   return (
     <section
       id="journal"
-      className={cn(
-        "relative w-full bg-[#EBEAE8] text-[#1A1A1A] py-14 sm:py-18 lg:py-20 border-t border-black/10 overflow-x-hidden scroll-mt-16",
-        urbanist.className
-      )}
+      className="relative w-full bg-[#EBEAE8] text-[#1A1A1A] py-14 sm:py-18 lg:py-20 border-t border-black/10 overflow-x-hidden scroll-mt-16"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* ========================================================= */}
@@ -51,7 +35,7 @@ export const JournalSection: React.FC = () => {
             <h2
               className={cn(
                 "text-3xl sm:text-4xl lg:text-[42px] font-light tracking-tight leading-[1.12] text-[#1A1A1A]",
-                cormorant.className
+                "font-display"
               )}
             >
               Ideas for Better Living.
@@ -123,7 +107,7 @@ export const JournalSection: React.FC = () => {
                   <h3
                     className={cn(
                       "text-xl sm:text-[24px] lg:text-[26px] font-light tracking-normal leading-[1.28] text-white mb-6 max-w-lg line-clamp-2",
-                      cormorant.className
+                      "font-display"
                     )}
                   >
                     {article.title}

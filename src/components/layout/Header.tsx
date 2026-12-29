@@ -4,7 +4,6 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Montserrat } from "next/font/google";
 import { ArrowUpRight, ChevronRight, Phone } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { MegaMenuCategory } from "@/data/mega-menu-data";
@@ -12,12 +11,6 @@ import {
   DesktopPropertyMegaMenu,
   MobilePropertyMenuAccordions,
 } from "@/components/layout/PropertyMegaMenu";
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
 
 interface HeaderProps {
   className?: string;
@@ -116,8 +109,9 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
     megaCategory?: MegaMenuCategory;
   }
 
-  // Center Navbar links (Plots, Apartments, Senior Living, Testimonials, Blogs)
+  // Center Navbar links (New Launches, Plots, Apartments, Senior Living, Testimonials, Blogs)
   const centerNavLinks: CenterNavItem[] = [
+    { label: "New Launches", href: "/#newly-launched", megaCategory: "new-launches" },
     { label: "Plots", href: "/plots", megaCategory: "plots" },
     { label: "Apartments", href: "/apartments", megaCategory: "apartments" },
     { label: "Senior Living", href: "/senior-living", megaCategory: "senior-living" },
@@ -140,7 +134,6 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
       <header
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out",
-          montserrat.className,
           isScrolled
             ? "bg-[#EBEAE8]/95 backdrop-blur-md shadow-[0_2px_12px_rgba(0,0,0,0.06)] py-2.5 sm:py-3 border-b border-black/10 text-[#1A1A1A]"
             : activeMegaCategory !== null
@@ -204,7 +197,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
                           : openMegaCategory(category)
                       }
                       className={cn(
-                        "relative text-[9.5px] xl:text-[10px] font-medium uppercase tracking-[0.15em] transition-colors duration-200 py-1 cursor-pointer bg-transparent border-0",
+                        "relative whitespace-nowrap text-[11px] xl:text-xs font-medium uppercase tracking-nav transition-colors duration-200 py-1 cursor-pointer bg-transparent border-0",
                         isScrolled
                           ? isMegaOpenForItem
                             ? "text-[#8C6D32] font-semibold"
@@ -239,7 +232,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
                     href={link.href}
                     onMouseEnter={scheduleCloseMegaMenu}
                     className={cn(
-                      "text-[9.5px] xl:text-[10px] font-medium uppercase tracking-[0.15em] transition-colors duration-200 py-1",
+                      "whitespace-nowrap text-[11px] xl:text-xs font-medium uppercase tracking-nav transition-colors duration-200 py-1",
                       isScrolled
                         ? isActive
                           ? "text-[#1A1A1A] font-semibold"
@@ -274,7 +267,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
                 <Phone className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px]" strokeWidth={1.6} />
                 <span
                   role="tooltip"
-                  className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute top-full left-1/2 -translate-x-1/2 mt-3.5 px-3.5 py-2 bg-white text-[#1A1A1A] border border-black/10 shadow-[0_6px_20px_rgba(0,0,0,0.12)] rounded-none text-[10px] font-medium uppercase tracking-[0.18em] whitespace-nowrap z-50"
+                  className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute top-full left-1/2 -translate-x-1/2 mt-3.5 px-3.5 py-2 bg-white text-[#1A1A1A] border border-black/10 shadow-[0_6px_20px_rgba(0,0,0,0.12)] rounded-none text-[10px] font-medium uppercase tracking-nav whitespace-nowrap z-50"
                 >
                   Instant Call
                 </span>
@@ -308,7 +301,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
                 </svg>
                 <span
                   role="tooltip"
-                  className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute top-full left-1/2 -translate-x-1/2 mt-3.5 px-3.5 py-2 bg-white text-[#1A1A1A] border border-black/10 shadow-[0_6px_20px_rgba(0,0,0,0.12)] rounded-none text-[10px] font-medium uppercase tracking-[0.18em] whitespace-nowrap z-50"
+                  className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute top-full left-1/2 -translate-x-1/2 mt-3.5 px-3.5 py-2 bg-white text-[#1A1A1A] border border-black/10 shadow-[0_6px_20px_rgba(0,0,0,0.12)] rounded-none text-[10px] font-medium uppercase tracking-nav whitespace-nowrap z-50"
                 >
                   WhatsApp
                 </span>
@@ -444,7 +437,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
                                 : "text-stone-200 hover:text-[#e87324]"
                             )}
                           >
-                            <span className="text-sm font-normal tracking-wide">
+                            <span className="text-sm font-medium uppercase tracking-nav">
                               {link.label}
                             </span>
                             <ChevronRight className="w-3.5 h-3.5 text-stone-500 group-hover:text-[#e87324] group-hover:translate-x-0.5 transition-all opacity-50 group-hover:opacity-100" />

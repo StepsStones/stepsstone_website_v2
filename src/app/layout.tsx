@@ -1,7 +1,22 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { CustomCursor } from "@/components/ui/CustomCursor";
+import { Marcellus, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
+
+const displayFont = Marcellus({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--type-display",
+  display: "swap",
+});
+
+const bodyFont = Source_Sans_3({
+  subsets: ["latin"],
+  variable: "--type-body",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -40,11 +55,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="h-full scroll-smooth">
-      <body className="min-h-full flex flex-col bg-[#080b09] text-white antialiased selection:bg-amber-400 selection:text-stone-950">
+    <html lang="en" className={`${displayFont.variable} ${bodyFont.variable} h-full scroll-smooth`}>
+      <body id="top" className="min-h-full flex flex-col bg-[#080b09] text-white antialiased selection:bg-amber-400 selection:text-stone-950">
         <Header />
         <div className="flex-1 w-full flex flex-col">{children}</div>
         <Footer />
+        <CustomCursor />
       </body>
     </html>
   );

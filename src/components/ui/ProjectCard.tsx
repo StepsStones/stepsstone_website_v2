@@ -118,7 +118,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
           </div>
 
           {/* Project Name */}
-          <h3 className="font-serif-luxury text-xl md:text-2xl font-normal text-stone-900 group-hover:text-[#1b4332] transition-colors line-clamp-1 mb-3">
+          <h3 className="font-sans text-xl md:text-2xl font-normal text-stone-900 group-hover:text-[#1b4332] transition-colors line-clamp-1 mb-3">
             {project.name}
           </h3>
 

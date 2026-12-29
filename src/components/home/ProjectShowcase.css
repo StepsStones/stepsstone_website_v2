@@ -1,0 +1,443 @@
+.project-showcase-section {
+  background: #ebeae8;
+  color: #1a1a1a;
+  --gutter: 80px;
+  --gap: 28px;
+  --card-width: 384px;
+  --visible: 1.15;
+  --gap-count: 1;
+  scroll-margin-top: 72px;
+}
+.project-showcase-stage {
+  box-sizing: border-box;
+  padding: 96px 0 32px var(--gutter);
+}
+.project-showcase-section[data-pinned="true"] .project-showcase-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+}
+.project-showcase-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+  padding-bottom: 14px;
+  margin: 0 var(--gutter) 28px 0;
+}
+.project-showcase-heading a,
+.project-showcase-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.2;
+}
+.project-showcase-heading a {
+  flex-shrink: 0;
+  font-family: var(--type-body), sans-serif;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+.project-showcase-section a:hover,
+.project-showcase-section a:focus-visible {
+  color: #ed843d;
+}
+.project-showcase-rail {
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.project-showcase-rail::-webkit-scrollbar {
+  display: none;
+}
+.project-showcase-section[data-pinned="true"] .project-showcase-rail {
+  overflow: clip;
+}
+/* Shared dimensions keep the directory tile on the same grid as the projects. */
+.project-showcase-track {
+  display: flex;
+  align-items: stretch;
+  position: relative;
+  width: 100%;
+  gap: var(--gap);
+}
+.project-showcase-track > * {
+  min-width: 0;
+  flex: 0 0 calc((100% - var(--gap-count) * var(--gap)) / var(--visible));
+  scroll-snap-align: start;
+}
+.project-showcase-card {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--type-body), sans-serif;
+}
+.project-showcase-photo {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  flex: none;
+  background: #dfddd9;
+  overflow: hidden;
+}
+.project-showcase-photo img {
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.project-showcase-card:hover .project-showcase-photo img {
+  transform: scale(1.03);
+}
+.project-showcase-location {
+  margin: 24px 0 12px;
+  font-family: var(--type-body), sans-serif;
+  font-size: 14px;
+  line-height: 1.25;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #57534e;
+}
+.project-showcase-title {
+  margin: 0;
+  font-family: var(--type-display), Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #111112;
+}
+.project-showcase-details {
+  margin: 12px 0 0;
+  font-family: var(--type-body), sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #1a1a1a;
+}
+.project-showcase-price {
+  margin: 4px 0 0;
+  font-family: var(--type-body), sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #57534e;
+}
+.project-showcase-actions {
+  margin-top: auto;
+  padding-top: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+.project-showcase-explore,
+.project-showcase-enquire {
+  font-family: var(--type-body), sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+.project-showcase-explore-label {
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(26, 26, 26, 0.7);
+  transition: border-color 0.25s ease;
+}
+.project-showcase-explore:hover .project-showcase-explore-label,
+.project-showcase-explore:focus-visible .project-showcase-explore-label {
+  border-bottom-color: #cb762f;
+}
+.project-showcase-enquire {
+  justify-content: center;
+  width: 100%;
+  height: 60px;
+  min-height: 60px;
+  border: 1px solid rgba(26, 26, 26, 0.45);
+  color: #1a1a1a;
+  background: transparent;
+}
+.project-showcase-enquire:hover,
+.project-showcase-enquire:focus-visible {
+  border-color: #cb762f;
+  background: #cb762f;
+  color: #ffffff;
+}
+.project-showcase-last {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 28px 0;
+  background: transparent;
+  border-top: 2px solid #cb762f;
+  text-decoration: none;
+  position: relative;
+}
+.project-showcase-last::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 80px 0;
+  background: #e1dfdb;
+  z-index: 0;
+  transition: background-color 0.25s ease;
+}
+.project-showcase-last:hover::before,
+.project-showcase-last:focus-visible::before {
+  background: #d8d5d0;
+}
+.project-showcase-last > * {
+  position: relative;
+  z-index: 1;
+}
+.project-showcase-last:hover,
+.project-showcase-last:focus-visible {
+  color: #1a1a1a;
+}
+.project-showcase-last-top {
+  display: flex;
+  justify-content: flex-end;
+}
+.project-showcase-last-top svg {
+  color: #cb762f;
+  transition: transform 0.25s ease;
+}
+.project-showcase-last:hover .project-showcase-last-top svg {
+  transform: translate(3px, -3px);
+}
+.project-showcase-last-body {
+  margin: auto 0;
+  padding: 24px 0;
+}
+.project-showcase-last-body h3 {
+  margin: 0;
+  font-family: var(--type-display), Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #111112;
+}
+.project-showcase-last-body p {
+  margin: 14px 0 0;
+  font-family: var(--type-body), sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #44403c;
+}
+.project-showcase-last-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: calc(100% + 56px);
+  margin: 0 -28px;
+  height: 60px;
+  min-height: 60px;
+  padding: 0 16px;
+  border: 1px solid rgba(26, 26, 26, 0.45);
+  font-family: var(--type-body), sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #1a1a1a;
+  background: transparent;
+  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+.project-showcase-last-cta svg {
+  flex-shrink: 0;
+}
+.project-showcase-last:hover .project-showcase-last-cta,
+.project-showcase-last:focus-visible .project-showcase-last-cta {
+  border-color: #cb762f;
+  background: #cb762f;
+  color: #ffffff;
+}
+.project-showcase-heading h2 {
+  margin: 0;
+  font-family: var(--type-display), Georgia, serif;
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1.12;
+  color: #111112;
+}
+@media (min-width: 1700px) {
+  /* Explicit 1920px desktop targets: 4 complete 384px cards + half of the 5th. */
+  .project-showcase-track > * {
+    flex: 0 0 var(--card-width);
+    width: var(--card-width);
+  }
+}
+/* Compact laptop desktop (1280px–1699px): keep 4.5 cards & full buttons visible inside 100vh */
+@media (min-width: 1280px) and (max-width: 1699px) {
+  .project-showcase-section {
+    --gutter: 48px;
+    --gap: 24px;
+    --visible: 4.5;
+    --gap-count: 4;
+  }
+  .project-showcase-stage {
+    padding: 80px 0 24px var(--gutter);
+  }
+  .project-showcase-heading {
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+  }
+  .project-showcase-heading h2 {
+    font-size: 36px;
+  }
+  .project-showcase-photo {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+  .project-showcase-location {
+    margin: 18px 0 8px;
+    font-size: 11px;
+    letter-spacing: 1.8px;
+  }
+  .project-showcase-title {
+    font-size: 24px;
+    line-height: 1.2;
+  }
+  .project-showcase-details,
+  .project-showcase-price {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .project-showcase-details {
+    margin-top: 8px;
+  }
+  .project-showcase-actions {
+    padding-top: 20px;
+    gap: 14px;
+  }
+  .project-showcase-explore,
+  .project-showcase-enquire {
+    font-size: 12px;
+    letter-spacing: 1.4px;
+  }
+  .project-showcase-last {
+    padding: 22px 22px 0;
+  }
+  .project-showcase-last::before {
+    inset: 0 0 60px 0;
+  }
+  .project-showcase-last-body h3 {
+    font-size: 24px;
+    line-height: 1.2;
+  }
+  .project-showcase-last-body p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-top: 10px;
+  }
+  .project-showcase-last-cta {
+    width: calc(100% + 44px);
+    margin: 0 -22px;
+    height: 46px;
+    min-height: 46px;
+    font-size: 12px;
+    letter-spacing: 1.4px;
+  }
+  .project-showcase-enquire {
+    height: 46px;
+    min-height: 46px;
+  }
+}
+@media (max-width: 1279px) {
+  .project-showcase-section {
+    --gutter: 40px;
+    --gap: 22px;
+    --visible: 2.5;
+    --gap-count: 2;
+  }
+  .project-showcase-stage {
+    padding: 84px 0 28px var(--gutter);
+  }
+  .project-showcase-photo {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+  .project-showcase-enquire {
+    height: 48px;
+    min-height: 48px;
+  }
+  .project-showcase-last::before {
+    inset: 0 0 62px 0;
+  }
+  .project-showcase-last-cta {
+    height: 48px;
+    min-height: 48px;
+  }
+}
+@media (max-width: 959px) {
+  .project-showcase-section {
+    --gutter: 32px;
+    --visible: 2;
+    --gap-count: 1;
+  }
+  .project-showcase-heading h2 {
+    font-size: 36px;
+  }
+}
+@media (max-width: 639px) {
+  .project-showcase-section {
+    --gutter: 20px;
+    --gap: 20px;
+    --visible: 1;
+    --gap-count: 0;
+  }
+  .project-showcase-stage {
+    padding: 84px var(--gutter) 32px;
+  }
+  .project-showcase-heading {
+    align-items: flex-end;
+    margin: 0 0 24px 0;
+  }
+  .project-showcase-rail {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .project-showcase-track > * {
+    flex: 0 0 100%;
+    width: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .project-showcase-heading h2 {
+    font-size: 30px;
+  }
+  .project-showcase-heading a {
+    font-size: 12px;
+  }
+  .project-showcase-title {
+    font-size: 26px;
+  }
+  .project-showcase-location {
+    font-size: 12px;
+  }
+  .project-showcase-details,
+  .project-showcase-price {
+    font-size: 15px;
+  }
+  .project-showcase-last {
+    padding: 24px 24px 0;
+  }
+  .project-showcase-last::before {
+    inset: 0 0 62px 0;
+  }
+  .project-showcase-last-cta {
+    width: calc(100% + 48px);
+    margin: 0 -24px;
+    height: 48px;
+    min-height: 48px;
+    font-size: 12px;
+    letter-spacing: 1.4px;
+  }
+}

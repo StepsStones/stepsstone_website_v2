@@ -1,0 +1,50 @@
+// Kombai Tech Stack Configuration
+// Each value must be a string or an array of strings.
+// Example: "Framework": "Vite" or "Project Type": ["React", "Vue"]
+{
+  "Authentication": [
+    "DRF Authentication",
+    "Django Authentication"
+  ],
+  "Headless CMS": "Django CMS",
+  "Error Tracking": "Datadog",
+  "Server Runtime": [
+    "Python 3.10",
+    "Python 3.14",
+    "Node.js v26"
+  ],
+  "Package Manager": "pip",
+  "CI/CD Platform": "Jenkins",
+  "Deployment Platform": [
+    "Cloudflare Workers",
+    "Vercel Functions",
+    "Render",
+    "Railway",
+    "Cloudflare Pages"
+  ],
+  "Icon Set": "Lucide",
+  "React Version": "17",
+  "HTTP Server Framework": [
+    "Django",
+    "FastAPI",
+    "Flask"
+  ],
+  "ORM/Client Library": [
+    "Django ORM",
+    "SQLAlchemy"
+  ],
+  "Testing Framework": [
+    "PyTest",
+    "React Testing Library"
+  ],
+  "API Client": "Axios",
+  "Component Library": "Bootstrap",
+  "Build Tool": "Vite",
+  "Framework": [
+    "React Native CLI",
+    "Vite",
+    "Django",
+    "NextJS 16"
+  ],
+  "Project Type": "React"
+}
